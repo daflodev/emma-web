@@ -34,7 +34,7 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
       "El piloto ofrece a sus clientes un canal digital unificado para consultar el menú y gestionar reservas.",
     image: "/assets/roland-rous.png",
     technologies: ["React", "Next.js", "Tailwind CSS", "Zod", "Framer Motion"],
-    demo: "https://roland-rous.com",
+    demo: "https://rolandandrous-frontend.vercel.app/",
   },
   {
     title: "Digital Business System",
@@ -47,5 +47,6 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
       "Centraliza la información operativa de servicios digitales y facilita el seguimiento de cuentas y fechas importantes.",
     image: "/assets/e-commerce.png",
     technologies: ["TypeScript", "Zustand", "Shadcn/ui", "Recharts", "Lucide React"],
+    demo: "https://fashion-hub-smoky.vercel.app/",
   },
 ]
