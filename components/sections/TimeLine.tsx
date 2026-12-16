@@ -50,18 +50,18 @@ export function Timeline() {
             delay: shouldReduceMotion ? 0 : index * 0.06,
             duration: shouldReduceMotion ? 0 : 0.4,
           }}
-          className="relative grid gap-2 border-l border-white/10 pb-9 pl-7 last:pb-0 sm:grid-cols-[170px_1fr] sm:gap-8"
+          className="relative grid gap-2 border-l border-[#193526] pb-9 pl-7 last:pb-0 sm:grid-cols-[170px_1fr] sm:gap-8"
         >
           <span
             aria-hidden="true"
-            className="absolute -left-[4px] top-1.5 h-2 w-2 rounded-full bg-lime-300 ring-4 ring-[#101210]"
+            className="absolute -left-[4px] top-1.5 h-2 w-2 rounded-full bg-[#75E4A2] ring-4 ring-[#08110C]"
           />
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-lime-200/80">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#75E4A2]/80">
             {item.year}
           </p>
           <div>
-            <h3 className="font-medium text-white">{item.title}</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+            <h3 className="font-medium text-[#E9FBF0]">{item.title}</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#94ACA0]">
               {item.description}
             </p>
           </div>

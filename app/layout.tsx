@@ -8,9 +8,16 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Daniel Flórez | Desarrollador Full-Stack",
+  title: "Emma Web — Agencia de Desarrollo Web & Productos Digitales | Daniel Flórez",
   description:
-    "Portafolio de Daniel Flórez, desarrollador Full-Stack con 5 años de experiencia creando productos web, plataformas y herramientas digitales.",
+    "Agencia boutique de desarrollo web y plataformas a medida liderada por Daniel Flórez (5 años de experiencia). Soluciones de alto rendimiento en Next.js, React y Node.js.",
+  openGraph: {
+    title: "Emma Web — Agencia de Desarrollo Web & Productos Digitales | Daniel Flórez",
+    description:
+      "Agencia boutique de desarrollo web y plataformas a medida liderada por Daniel Flórez (5 años de experiencia). Soluciones de alto rendimiento en Next.js, React y Node.js.",
+    locale: "es_ES",
+    type: "website",
+  },
 }
 
 export default function RootLayout({
