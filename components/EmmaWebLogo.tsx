@@ -17,7 +17,7 @@ export function EmmaWebLogo({
         width={440}
         height={220}
         priority
-        className="h-full w-auto object-contain"
+        className="h-full w-auto object-contain mix-blend-lighten"
       />
     </span>
   )

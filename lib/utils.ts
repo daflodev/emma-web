@@ -7,12 +7,12 @@ export function cn(...inputs: ClassValue[]) {
 
 
 export const technologies = [
-  { name: "TypeScript", color: "bg-blue-600", note: "Mi estándar para código robusto" },
-  { name: "React", color: "bg-blue-500", note: "Ecosistema de interfaces" },
-  { name: "Next.js", color: "bg-black", note: "Desarrollo Full-Stack y SSR" },
-  { name: "NestJS", color: "bg-red-600", note: "Backend escalable y modular" },
-  { name: "PostgreSQL", color: "bg-blue-500", note: "Gestión de bases de datos" },
-  { name: "Tailwind CSS", color: "bg-cyan-600", note: "Diseño y estilos eficientes" },
-  { name: "Zod", color: "bg-purple-600", note: "Validación de esquemas" },
-  { name: "Zustand", color: "bg-orange-500", note: "Gestión de estado simplificada" },
+  { name: "TypeScript", color: "bg-[#75E4A2]", note: "Estándar de tipado para código robusto" },
+  { name: "React", color: "bg-[#75E4A2]", note: "Ecosistema para interfaces web" },
+  { name: "Next.js", color: "bg-[#75E4A2]", note: "Desarrollo Full-Stack y renderizado del servidor" },
+  { name: "NestJS", color: "bg-[#75E4A2]", note: "Backend escalable y modular" },
+  { name: "PostgreSQL", color: "bg-[#75E4A2]", note: "Gestión relacional de datos" },
+  { name: "Tailwind CSS", color: "bg-[#75E4A2]", note: "Sistema de estilos eficiente" },
+  { name: "Zod", color: "bg-[#75E4A2]", note: "Validación de esquemas" },
+  { name: "Zustand", color: "bg-[#75E4A2]", note: "Gestión de estado simplificada" },
 ]

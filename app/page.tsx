@@ -1,326 +1,290 @@
-import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import { TechLogos } from "@/components/tech-logos"
 import { ProjectsSection } from "@/components/sections/projects-section"
 import { HeroSection } from "@/components/sections/hero-sections"
 import { NavbarVertical } from "@/components/Navabar"
 import { ContactSection } from "@/components/sections/contactSection"
-import { Timeline } from "@/components/sections/TimeLine"
+import { FAQSection } from "@/components/sections/faq-section"
 
 const sectionHeadingClass =
-  "text-3xl font-semibold tracking-[-0.04em] text-[#E9FBF0] sm:text-4xl"
+  "min-w-0 break-words text-2xl font-semibold tracking-[-0.04em] text-[#E9FBF0] sm:text-3xl"
+const monoLabelClass =
+  "min-w-0 break-words font-mono text-[10px] uppercase tracking-[0.14em] text-[#75E4A2]"
 
 const SERVICES = [
   {
     number: "01",
-    title: "Sitios Web & Landing Pages de Alta Conversión",
-    description:
-      "Diseño y desarrollo de presencia digital rápida, accesible y optimizada para SEO técnico, pensada para comunicar valor con claridad y convertir visitas en oportunidades comerciales.",
-    deliverables: "Arquitectura web · Diseño responsivo · SEO técnico · Despliegue en producción",
+    title: "Sitios web y landing pages",
+    description: "Atraemos clientes con sitios rápidos, accesibles y preparados para SEO.",
   },
   {
     number: "02",
-    title: "Plataformas Web, SaaS & Sistemas a Medida",
-    description:
-      "Desarrollo de sistemas operativos empresariales, plataformas logísticas, ERP y productos SaaS multi-tenant adaptados a la operación real de tu negocio.",
-    deliverables: "Frontend & Backend · Bases de datos · Autenticación · Integración de APIs",
+    title: "Software y plataformas a medida",
+    description: "Desarrollamos SaaS, ERP, TMS e integraciones para optimizar operaciones.",
   },
   {
     number: "03",
-    title: "Optimización, Rendimiento & Escalabilidad",
-    description:
-      "Auditorías de rendimiento y Core Web Vitals, refactorización de interfaces y migraciones a Next.js para reducir tiempos de carga y preparar tu producto para escalar.",
-    deliverables: "Core Web Vitals · Migración a Next.js · Arquitectura modular · Mantenimiento evolutivo",
+    title: "Rendimiento y escalabilidad",
+    description: "Mejoramos Core Web Vitals y modernizamos sistemas para sostener el crecimiento.",
+  },
+]
+
+const DIFFERENTIATORS = [
+  {
+    title: "Código del cliente",
+    description: "Entregamos código documentado y propiedad de tu empresa.",
+  },
+  {
+    title: "Dirección técnica senior",
+    description: "Daniel Flórez lidera cada proyecto desde ingeniería.",
+  },
+  {
+    title: "Avances semanales",
+    description: "Validamos entregas reales en entornos de prueba.",
+  },
+  {
+    title: "Arquitectura escalable",
+    description: "Construimos con tecnologías modernas y mantenibles.",
   },
 ]
 
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Diagnóstico y alcance",
-    description:
-      "Analizamos el problema de negocio, los usuarios y los requerimientos clave para definir un alcance claro, tiempos realistas y entregables concretos.",
+    title: "Diagnóstico",
+    description: "Acordamos objetivos, alcance y prioridades.",
   },
   {
     step: "02",
     title: "Arquitectura y diseño",
-    description:
-      "Estructuramos los flujos de usuario, el modelo de datos y la interfaz cuidando la claridad visual y la experiencia en cualquier dispositivo.",
+    description: "Definimos estructura, flujos y experiencia.",
   },
   {
     step: "03",
     title: "Desarrollo ágil",
-    description:
-      "Construcción con entregas parciales verificables en entornos de prueba para que tengas visibilidad continua del avance sin sorpresas al final.",
+    description: "Implementamos y validamos por entregas.",
   },
   {
     step: "04",
     title: "Lanzamiento y soporte",
-    description:
-      "Despliegue en producción, validación de rendimiento, documentación básica y acompañamiento técnico posterior a la entrega.",
+    description: "Desplegamos y acompañamos la evolución.",
   },
 ]
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#08110C] text-[#E9FBF0] selection:bg-[#75E4A2]/30 selection:text-[#08110C]">
+    <div className="min-h-screen w-full bg-[#08110C] text-[#E9FBF0] selection:bg-[#75E4A2]/30 selection:text-[#08110C]">
       <NavbarVertical />
 
-      <main id="contenido" className="mx-auto max-w-7xl px-5 sm:px-8">
+      <main
+        id="contenido"
+        className="mx-auto w-full max-w-6xl min-w-0 px-4 sm:px-6"
+      >
         <HeroSection />
 
-        {/* SERVICIOS */}
         <section
           id="servicios"
           aria-labelledby="services-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
+          className="scroll-mt-20 border-t border-[#193526] py-11 sm:py-16 lg:py-20"
         >
-          <div className="mb-12 grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-20">
-            <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#75E4A2]">
-                Servicios
-              </p>
-              <h2 id="services-title" className={sectionHeadingClass}>
-                Soluciones web enfocadas en operación y negocio.
+          <div className="mb-6 grid min-w-0 gap-3 sm:mb-8 sm:gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-end">
+            <div className="min-w-0">
+              <p className={monoLabelClass}>Servicios</p>
+              <h2 id="services-title" className={`${sectionHeadingClass} mt-2`}>
+                Soluciones digitales para crecer y operar mejor.
               </h2>
             </div>
-            <p className="max-w-2xl text-base leading-7 text-[#94ACA0]">
-              Nuestros servicios eliminan cuellos de botella operativos con
-              herramientas digitales que optimizan procesos, mejoran la eficiencia y
-              permiten escalar el negocio con confianza.
+            <p className="min-w-0 break-words text-sm leading-5 text-[#94ACA0]">
+              Aplicamos tecnología a retos operativos y oportunidades de crecimiento.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid min-w-0 gap-3.5 md:grid-cols-3">
             {SERVICES.map((service) => (
               <article
                 key={service.number}
-                className="flex flex-col justify-between rounded-2xl border border-[#193526] bg-[#0D1B14] p-6 transition-colors hover:border-[#96F0B9]/40"
+                className="min-w-0 rounded-xl border border-[#193526] bg-[#0D1B14] p-4 transition-colors duration-200 hover:border-[#96F0B9]/50 sm:p-5"
               >
-                <div>
-                  <span className="font-mono text-xs text-[#75E4A2]">
-                    {service.number}
-                  </span>
-                  <h3 className="mt-3 text-xl font-medium tracking-tight text-[#E9FBF0]">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-[#94ACA0]">
-                    {service.description}
-                  </p>
-                </div>
-                <p className="mt-6 border-t border-[#193526] pt-4 font-mono text-xs text-[#6C8579]">
-                  {service.deliverables}
+                <span className={monoLabelClass}>{service.number}</span>
+                <h3 className="mt-2 min-w-0 break-words text-base font-medium text-[#E9FBF0] sm:text-lg">
+                  {service.title}
+                </h3>
+                <p className="mt-2 min-w-0 break-words text-sm leading-5 text-[#94ACA0]">
+                  {service.description}
                 </p>
               </article>
             ))}
           </div>
         </section>
 
-        {/* CASOS DE ESTUDIO */}
         <section
-          id="proyectos"
-          aria-labelledby="projects-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
+          aria-labelledby="differentiators-title"
+          className="border-t border-[#193526] py-11 sm:py-16 lg:py-20"
         >
-          <div className="mb-12 grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-20">
-            <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#75E4A2]">
-                Trabajo seleccionado
-              </p>
-              <h2 id="projects-title" className={sectionHeadingClass}>
-                Casos de estudio
-              </h2>
-            </div>
-            <p className="max-w-2xl text-base leading-7 text-[#94ACA0]">
-              Cada proyecto parte de una necesidad operativa real. Aquí presento el
-              problema abordado, la arquitectura aplicada y el impacto funcional,
-              distinguiendo los resultados descritos de métricas que no han sido
-              publicadas.
-            </p>
+          <div className="mb-6 min-w-0 sm:mb-8">
+            <p className={monoLabelClass}>Diferenciales</p>
+            <h2 id="differentiators-title" className={`${sectionHeadingClass} mt-2`}>
+              Ventajas claras, resultados medibles.
+            </h2>
           </div>
-          <ProjectsSection />
-        </section>
-
-        {/* PROCESO DE TRABAJO */}
-        <section
-          id="proceso"
-          aria-labelledby="process-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
-        >
-          <div className="mb-12 grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-20">
-            <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#75E4A2]">
-                Metodología
-              </p>
-              <h2 id="process-title" className={sectionHeadingClass}>
-                Cómo trabajamos cada proyecto.
-              </h2>
-            </div>
-            <p className="max-w-2xl text-base leading-7 text-[#94ACA0]">
-              Un proceso directo y transparente diseñado para avanzar con claridad
-              desde la definición inicial hasta el despliegue en producción.
-            </p>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="border-t border-[#193526] pt-5"
+          <div className="grid min-w-0 grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {DIFFERENTIATORS.map((item, index) => (
+              <article
+                key={item.title}
+                className="min-w-0 rounded-xl border border-[#193526] bg-[#0D1B14] p-4 sm:p-5"
               >
-                <span className="font-mono text-xs text-[#75E4A2]">
-                  Paso {item.step}
-                </span>
-                <h3 className="mt-2 text-lg font-medium text-[#E9FBF0]">
+                <span className={monoLabelClass}>0{index + 1}</span>
+                <h3 className="mt-2 min-w-0 break-words text-base font-medium text-[#E9FBF0]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#94ACA0]">
+                <p className="mt-1.5 min-w-0 break-words text-sm leading-5 text-[#94ACA0]">
                   {item.description}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* LA AGENCIA Y SU FUNDADOR */}
         <section
-          id="sobre-mi"
-          aria-labelledby="about-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
+          id="proyectos"
+          aria-labelledby="projects-title"
+          className="scroll-mt-20 border-t border-[#193526] py-11 sm:py-16 lg:py-20"
         >
-          <div className="grid items-start gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
-            {/* Columna izquierda: Título + Foto del fundador */}
-            <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#75E4A2]">
-                La Agencia · Fundador
-              </p>
-              <h2 id="about-title" className={sectionHeadingClass}>
-                Ingeniería senior con trato directo.
-              </h2>
+          <div className="mb-6 min-w-0 sm:mb-8">
+            <p className={monoLabelClass}>Casos de éxito</p>
+            <h2 id="projects-title" className={`${sectionHeadingClass} mt-2`}>
+              Proyectos con impacto operativo.
+            </h2>
+          </div>
+          <ProjectsSection />
+        </section>
 
-              <figure className="mt-8 max-w-xs overflow-hidden rounded-2xl border border-[#193526] bg-[#0D1B14] p-2 shadow-[0_0_40px_rgba(117,228,162,0.08)]">
-                <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#08110C]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(117,228,162,0.18),rgba(13,27,20,0.6)_60%,#08110C_100%)]"
-                  />
+        <section
+          id="proceso"
+          aria-labelledby="process-title"
+          className="scroll-mt-20 border-t border-[#193526] py-11 sm:py-16 lg:py-20"
+        >
+          <div className="mb-6 min-w-0 sm:mb-8">
+            <p className={monoLabelClass}>Metodología</p>
+            <h2 id="process-title" className={`${sectionHeadingClass} mt-2`}>
+              De la idea al lanzamiento.
+            </h2>
+          </div>
 
-                 <Image
-                    src="/assets/perfil-daniel.png"
-                    alt="Daniel Flórez, fundador y desarrollador principal de Emma Web"
-                    fill
-                    sizes="(max-width: 768px) 320px, 340px"
-                    className="relative z-10  translate-y-28 scale-[2.25] object-cover object-top transition-transform duration-500 group-hover:scale-[2.28]"
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-28 bg-gradient-to-t from-[#08110C] via-[#08110C]/75 to-transparent"
-                  />
-
-                  <figcaption className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between rounded-lg border border-[#193526] bg-[#08110C]/90 px-3 py-2 backdrop-blur-md">
-                    <div>
-                      <p className="text-xs font-medium text-[#E9FBF0]">Daniel Flórez</p>
-                      <p className="font-mono text-[11px] text-[#75E4A2]">
-                        Fundador · 5 años exp.
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-[#75E4A2] shadow-[0_0_8px_#75E4A2]"
-                    />
-                  </figcaption>
-                </div>
-              </figure>
-            </div>
-
-            {/* Columna derecha: Narrativa de la agencia */}
-            <div className="space-y-5 text-base leading-7 text-[#94ACA0] md:pt-8">
-              <p>
-                <strong className="font-medium text-[#E9FBF0]">Emma Web</strong> es una
-                agencia de desarrollo web y productos digitales fundada y dirigida por{" "}
-                <strong className="font-medium text-[#E9FBF0]">Daniel Flórez</strong>.
-                Con cinco años de experiencia evolucionando desde el desarrollo frontend
-                hacia arquitecturas Full-Stack, acompañamos a empresas y emprendedores a
-                construir plataformas sólidas con dirección técnica directa de principio
-                a fin.
-              </p>
-              <p>
-                Antes de escribir una línea de código, analizamos el problema real del
-                negocio: quién utiliza el sistema, qué operación debe simplificar y cómo
-                garantizar que la plataforma sea escalable, mantenible y confiable en
-                producción.
-              </p>
-              <p className="text-sm text-[#6C8579]">
-                Nuestra ejecución está respaldada por experiencia profesional en
-                LSV-Tech, plataformas desplegadas en producción y formación como
-                Tecnólogo en Análisis y Desarrollo de Sistemas de Información.
-              </p>
-              <a
-                href="#trayectoria"
-                className="inline-flex items-center gap-2 pt-1 text-sm font-medium text-[#75E4A2] transition-colors hover:text-[#96F0B9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#75E4A2]"
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {PROCESS_STEPS.map((item) => (
+              <article
+                key={item.step}
+                className="min-w-0 border-t border-[#193526] pt-3.5 sm:pt-4"
               >
-                Ver trayectoria completa
-                <ArrowUpRight aria-hidden="true" size={15} />
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-16 border-t border-[#193526] pt-8">
-            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <h3 className="text-lg font-medium text-[#E9FBF0]">Stack principal</h3>
-              <p className="text-sm text-[#6C8579]">
-                Herramientas con las que construimos productos rápidos y escalables.
-              </p>
-            </div>
-            <TechLogos />
+                <span className={monoLabelClass}>Paso {item.step}</span>
+                <h3 className="mt-1.5 min-w-0 break-words text-sm font-medium text-[#E9FBF0] sm:text-base">
+                  {item.title}
+                </h3>
+                <p className="mt-1 min-w-0 break-words text-xs leading-4 text-[#94ACA0] sm:text-sm sm:leading-5">
+                  {item.description}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* TRAYECTORIA */}
         <section
-          id="trayectoria"
-          aria-labelledby="career-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
+          id="nosotros"
+          className="border-t border-[#193526] py-11 sm:py-16"
         >
-          <div className="mb-12 grid gap-5 md:grid-cols-[0.8fr_1.2fr] md:items-end md:gap-20">
-            <div>
-              <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#75E4A2]">
-                Respaldo técnico
-              </p>
-              <h2 id="career-title" className={sectionHeadingClass}>
-                Trayectoria profesional
-              </h2>
+          <div className="rounded-2xl border border-[#193526] bg-[#0D1B14] p-5 sm:p-8">
+            <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <div className="relative aspect-square w-48 shrink-0 overflow-hidden rounded-2xl border border-[#193526] bg-[#14261D] sm:w-56">
+                <Image
+                  src="/assets/daniel-florez.png"
+                  alt="Daniel Flórez, fundador y director técnico de Emma Web"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 384px, 560px"
+                  className="z-10 origin-top -translate-y-[38%] scale-[2.15] object-cover object-top"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 bg-gradient-to-t from-[#14261D] to-transparent"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1 text-center sm:text-left">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#75E4A2]">
+                  Nosotros
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#E9FBF0] sm:text-3xl">
+                  Daniel Flórez
+                </h2>
+                <p className="mt-1 text-sm font-medium text-[#E9FBF0]/80">
+                  Fundador &amp; Director Técnico · Emma Web
+                </p>
+                <p className="mt-3 max-w-xl text-sm leading-6 text-[#94ACA0]">
+                  cinco años de ingeniería web
+                </p>
+              </div>
             </div>
-            <p className="max-w-2xl text-base leading-7 text-[#94ACA0]">
-              Cinco años de recorrido desde el desarrollo de interfaces hasta la
-              arquitectura Full-Stack y el liderazgo técnico de productos web.
-            </p>
           </div>
-          <Timeline />
         </section>
 
-        {/* CONTACTO */}
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="scroll-mt-20 border-t border-[#193526] py-11 sm:py-16 lg:py-20"
+        >
+          <div className="mb-5 min-w-0 sm:mb-6">
+            <p className={monoLabelClass}>FAQ</p>
+            <h2 id="faq-title" className={`${sectionHeadingClass} mt-2`}>
+              Respuestas rápidas.
+            </h2>
+          </div>
+          <FAQSection />
+        </section>
+
         <section
           id="contacto"
           aria-labelledby="contact-title"
-          className="scroll-mt-24 border-t border-[#193526] py-20 sm:py-28"
+          className="scroll-mt-20 border-t border-[#193526] py-11 sm:py-16 lg:py-20"
         >
           <ContactSection />
         </section>
 
-        <footer className="flex flex-col gap-3 border-t border-[#193526] py-7 text-xs text-[#6C8579] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()}</span>
+        <footer className="flex min-w-0 flex-col gap-4 border-t border-[#193526] py-6 text-xs text-[#6C8579] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col items-start gap-2">
             <Image
               src="/assets/logo-vertical.jpeg"
               alt="Emma Web — Agencia de Desarrollo Web"
-              width={88}
-              height={110}
-              className="h-14 w-auto object-contain mix-blend-lighten"
+              width={128}
+              height={160}
+              className="h-16 w-auto object-contain mix-blend-lighten"
             />
-            <span>Liderada por Daniel Flórez · Agencia de Desarrollo Web</span>
+            <p className="min-w-0 break-words">
+              © {new Date().getFullYear()} Emma Web. Todos los derechos reservados.
+            </p>
+            <p>Agencia de Desarrollo Web &amp; Software a Medida</p>
           </div>
+          <nav
+            aria-label="Enlaces rápidos"
+            className="flex min-w-0 flex-wrap gap-x-4 gap-y-2"
+          >
+            {[
+              { label: "Servicios", href: "#servicios" },
+              { label: "Casos", href: "#proyectos" },
+              { label: "Proceso", href: "#proceso" },
+              { label: "Nosotros", href: "#nosotros" },
+              { label: "FAQ", href: "#faq" },
+              { label: "Contacto", href: "#contacto" },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="transition-colors duration-200 hover:text-[#75E4A2]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </footer>
       </main>
     </div>

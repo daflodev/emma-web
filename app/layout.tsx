@@ -8,13 +8,13 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Emma Web — Agencia de Desarrollo Web & Productos Digitales | Daniel Flórez",
+  title: "Emma Web | Agencia de Desarrollo Web & Software a Medida",
   description:
-    "Agencia boutique de desarrollo web y plataformas a medida liderada por Daniel Flórez (5 años de experiencia). Soluciones de alto rendimiento en Next.js, React y Node.js.",
+    "Emma Web es una agencia de desarrollo web y software a medida. Diseñamos y desarrollamos plataformas digitales de alto rendimiento para empresas.",
   openGraph: {
-    title: "Emma Web — Agencia de Desarrollo Web & Productos Digitales | Daniel Flórez",
+    title: "Emma Web | Agencia de Desarrollo Web & Software a Medida",
     description:
-      "Agencia boutique de desarrollo web y plataformas a medida liderada por Daniel Flórez (5 años de experiencia). Soluciones de alto rendimiento en Next.js, React y Node.js.",
+      "Emma Web es una agencia de desarrollo web y software a medida. Diseñamos y desarrollamos plataformas digitales de alto rendimiento para empresas.",
     locale: "es_ES",
     type: "website",
   },
