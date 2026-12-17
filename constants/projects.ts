@@ -6,6 +6,10 @@ export interface ProjectCaseStudy {
   impact: string
   image: string
   technologies: string[]
+  category?: string
+  status?: string
+  highlights?: string[]
+  mobileImage?: string
   demo?: string
 }
 
@@ -18,6 +22,12 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
     impact: "Unificamos flota y administración con visibilidad clara de entregas.",
     image: "/assets/tms-logistico.png",
     technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    category: "Logística y transporte",
+    highlights: [
+      "Coordinación de despachos",
+      "Planeación de rutas",
+      "Trazabilidad de carga",
+    ],
   },
   {
     title: "Gastronomix OS",
@@ -27,6 +37,12 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
     impact: "Centralizamos procesos y habilitamos el crecimiento de múltiples negocios.",
     image: "/assets/multitenant.png",
     technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
+    category: "Software gastronómico",
+    highlights: [
+      "Operaciones multi-sede",
+      "Inventarios y comandas",
+      "Pedidos centralizados",
+    ],
     demo: "https://gastronomix-front.vercel.app/",
   },
   {
@@ -37,6 +53,12 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
     impact: "Facilitamos reservas directas y acceso al menú desde cualquier dispositivo.",
     image: "/assets/roland-rous.png",
     technologies: ["React", "Next.js", "Tailwind CSS", "Zod", "Framer Motion"],
+    category: "Restaurantes y reservas",
+    highlights: [
+      "Reservas digitales directas",
+      "Menú accesible en móvil",
+      "Experiencia de marca",
+    ],
     demo: "https://rolandandrous-frontend.vercel.app/",
   },
   {
@@ -47,6 +69,12 @@ export const ALL_PROJECTS: ProjectCaseStudy[] = [
     impact: "Automatizamos renovaciones y ordenamos las cuentas desde una interfaz.",
     image: "/assets/e-commerce.png",
     technologies: ["TypeScript", "Zustand", "Shadcn/ui", "Recharts", "Lucide React"],
+    category: "Gestión de servicios digitales",
+    highlights: [
+      "Gestión de servicios digitales",
+      "Control de renovaciones",
+      "Panel administrativo centralizado",
+    ],
     demo: "https://fashion-hub-smoky.vercel.app/",
   },
 ]

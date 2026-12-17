@@ -4,48 +4,55 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #08110C;
-  --foreground: #E9FBF0;
-  --card: #0D1B14;
-  --card-foreground: #E9FBF0;
-  --popover: #0D1B14;
-  --popover-foreground: #E9FBF0;
-  --primary: #75E4A2;
-  --primary-foreground: #08110C;
-  --secondary: #0D1B14;
-  --secondary-foreground: #E9FBF0;
-  --muted: #0D1B14;
-  --muted-foreground: #94ACA0;
-  --accent: #0D1B14;
-  --accent-foreground: #75E4A2;
+  --bg-base: #070B12;
+  --bg-surface: #0D131F;
+  --bg-elevated: #111A2B;
+  --border-subtle: #1E293B;
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: var(--bg-base);
+  --secondary: var(--bg-surface);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-secondary);
+  --accent-foreground: var(--bg-base);
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: #193526;
-  --input: #193526;
-  --ring: #75E4A2;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent);
   --radius: 0.5rem;
-  --bg-gradient: radial-gradient(circle at 50% 0%, #0D1B14 0%, #08110C 100%);
+  --bg-gradient: radial-gradient(circle at 50% 0%, var(--bg-surface) 0%, var(--bg-base) 100%);
 }
 
 .dark {
-  --background: #08110C;
-  --foreground: #E9FBF0;
-  --card: #0D1B14;
-  --card-foreground: #E9FBF0;
-  --popover: #0D1B14;
-  --popover-foreground: #E9FBF0;
-  --primary: #75E4A2;
-  --primary-foreground: #08110C;
-  --secondary: #0D1B14;
-  --secondary-foreground: #E9FBF0;
-  --muted: #0D1B14;
-  --muted-foreground: #94ACA0;
-  --accent: #0D1B14;
-  --accent-foreground: #75E4A2;
-  --border: #193526;
-  --input: #193526;
-  --ring: #75E4A2;
-  --bg-gradient: radial-gradient(circle at 50% 0%, #0D1B14 0%, #08110C 100%);
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: var(--bg-base);
+  --secondary: var(--bg-surface);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-secondary);
+  --accent-foreground: var(--bg-base);
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent);
+  --bg-gradient: radial-gradient(circle at 50% 0%, var(--bg-surface) 0%, var(--bg-base) 100%);
 }
 
 @theme inline {
@@ -72,7 +79,54 @@
     overflow-x: clip;
   }
 
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+@keyframes horizon-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+.animate-horizon-glow {
+  animation: horizon-glow 3.6s ease-in-out infinite;
+}
+
+/* Remove the logo hue rotation when replacing the mint source assets with native blue ones. */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-twinkle,
+  .animate-horizon-glow {
+    animation: none;
   }
 }

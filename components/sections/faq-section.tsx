@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { MOTION_EASE } from "@/lib/motion"
 
 const FAQ_ITEMS = [
   {
@@ -23,9 +25,10 @@ const FAQ_ITEMS = [
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const shouldReduceMotion = useReducedMotion()
 
   return (
-    <div className="divide-y divide-[#193526] border-y border-[#193526]">
+    <div className="divide-y divide-[#1E293B] border-y border-[#1E293B]">
       {FAQ_ITEMS.map((item, index) => {
         const isOpen = openIndex === index
         const answerId = `faq-answer-${index}`
@@ -38,24 +41,51 @@ export function FAQSection() {
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex min-h-11 w-full min-w-0 items-center justify-between gap-4 py-3.5 text-left text-sm font-medium text-[#E9FBF0] transition-colors duration-200 hover:text-[#96F0B9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75E4A2] sm:text-base"
+                className="flex min-h-11 w-full min-w-0 items-center justify-between gap-4 py-3.5 text-left text-sm font-medium text-[#F1F5F9] transition-colors duration-300 ease-out hover:text-[#7DD3FC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] sm:text-base"
               >
                 <span className="min-w-0 break-words">{item.question}</span>
-                <span
+                <motion.span
                   aria-hidden="true"
-                  className="min-w-0 shrink-0 break-words font-mono text-[#75E4A2]"
+                  animate={{ rotate: isOpen ? 45 : 0 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.25,
+                    ease: MOTION_EASE,
+                  }}
+                  className="min-w-0 shrink-0 break-words font-mono text-[#38BDF8]"
                 >
-                  {isOpen ? "−" : "+"}
-                </span>
+                  +
+                </motion.span>
               </button>
             </h3>
-            <p
+            <div
               id={answerId}
-              hidden={!isOpen}
-              className="min-w-0 break-words pb-3.5 pr-8 text-sm leading-5 text-[#94ACA0]"
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className={`grid overflow-hidden transition-[grid-template-rows] ease-out ${
+                shouldReduceMotion ? "duration-0" : "duration-300"
+              } ${
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              }`}
             >
-              {item.answer}
-            </p>
+              <div className="min-h-0 overflow-hidden">
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.p
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.25,
+                        ease: MOTION_EASE,
+                      }}
+                      className="min-w-0 break-words pb-3.5 pr-8 text-sm leading-5 text-[#94A3B8]"
+                    >
+                      {item.answer}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         )
       })}
